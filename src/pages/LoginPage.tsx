@@ -1,7 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as React from "react";
 import { Controller, useForm } from "react-hook-form";
-import { toast } from "sonner";
 import * as z from "zod";
 
 import { Button } from "@/components/ui/button";
@@ -20,6 +18,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { useNavigate } from "@tanstack/react-router";
 
 const formSchema = z.object({
   username: z.string().min(1, { message: "Username is required" }),
@@ -35,20 +34,12 @@ export function LoginPage() {
     },
   });
 
+  const navigate = useNavigate({ from: "/login" });
+
   function onSubmit(data: z.infer<typeof formSchema>) {
-    toast("You submitted the following values:", {
-      description: (
-        <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
-          <code>{JSON.stringify(data, null, 2)}</code>
-        </pre>
-      ),
-      position: "bottom-right",
-      classNames: {
-        content: "flex flex-col gap-2",
-      },
-      style: {
-        "--border-radius": "calc(var(--radius)  + 4px)",
-      } as React.CSSProperties,
+    navigate({
+      to: "/dashboard",
+      search: { username: data.username, password: data.password },
     });
   }
 
