@@ -18,6 +18,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { useAuthStore } from "@/store";
 import { useNavigate } from "@tanstack/react-router";
 
 const formSchema = z.object({
@@ -26,6 +27,8 @@ const formSchema = z.object({
 });
 
 export function LoginPage() {
+  const { setUser } = useAuthStore();
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -37,6 +40,13 @@ export function LoginPage() {
   const navigate = useNavigate({ from: "/login" });
 
   function onSubmit(data: z.infer<typeof formSchema>) {
+    setUser({
+      id: 1,
+      firstName: "John",
+      lastName: "Doe",
+      email: "johndoe@yopmail.com",
+      role: "admin",
+    });
     navigate({
       to: "/dashboard",
       search: { username: data.username, password: data.password },

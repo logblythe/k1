@@ -1,11 +1,7 @@
-import { getRouteApi } from "@tanstack/react-router";
-
-const routeApi = getRouteApi("/dashboard");
+import { useAuthStore } from "@/store";
 
 export const DashboardPage = () => {
-  const params = routeApi.useSearch();
+  const { user } = useAuthStore();
 
-  console.log("DashboardPage params:", params);
-
-  return <div>DashboardPage</div>;
+  return <div>{JSON.stringify(user)}</div>;
 };
